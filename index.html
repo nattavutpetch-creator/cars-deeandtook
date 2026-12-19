@@ -1,0 +1,184 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ทะเบียนรถซื้อ-ขาย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F8F3FF;--card:#fff;--fg:#241438;--muted:#625078;--line:#E1D3F5;--brand:#4A1A8F;--gold:#F7B731;--gold-fg:#3A2000;--focus:#6D28D9;--on-b:#fff;--tb:#F3EAFD;--good:#1b7a3d;--bad:#b3261e;--fd:'Prompt','Sarabun',Tahoma,sans-serif;--fb:'Sarabun',Tahoma,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#150B26;--card:#211236;--fg:#F1E9FB;--muted:#B8A8D2;--line:#3A2759;--brand:#C3A8F7;--focus:#C3A8F7;--on-b:#12081F;--tb:#2D1A4B;--good:#5fcf86;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#150B26;--card:#211236;--fg:#F1E9FB;--muted:#B8A8D2;--line:#3A2759;--brand:#C3A8F7;--focus:#C3A8F7;--on-b:#12081F;--tb:#2D1A4B;--good:#5fcf86;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 var(--fb)}
+.top{padding:24px 16px 74px;background:linear-gradient(135deg,#2A0A4E,#4A1A8F 60%,#6D2CC4);color:#fff;border-bottom:6px solid var(--gold)}.top.short{padding-bottom:28px}
+.in,.wrap{max-width:760px;margin:0 auto}.wrap{padding:0 16px 32px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pill{display:inline-block;background:var(--gold);color:var(--gold-fg);font:700 15px/1.4 var(--fd);padding:3px 14px;border-radius:999px}
+h1{font:800 clamp(28px,7.5vw,42px)/1.25 var(--fd);margin:10px 0 4px}.top p{margin:0;color:#FFD97A;font:500 16px/1.4 var(--fd)}
+.btn{display:inline-block;border:2px solid var(--brand);background:transparent;color:var(--brand);font:600 16px/1.3 var(--fd);padding:8px 16px;border-radius:12px;cursor:pointer}
+.btn.fill{background:var(--brand);color:var(--on-b)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-fg);white-space:nowrap}.btn.w{border-color:#fff;color:#fff}.btn.del{border-color:var(--bad);color:var(--bad)}
+.sbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-top:-48px;padding-bottom:10px}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:4px 16px;box-shadow:0 6px 18px rgba(42,10,78,.25)}
+.sbox svg{flex:none;width:26px;height:26px;stroke:var(--brand);fill:none;stroke-width:2.6;stroke-linecap:round}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:20px/1.3 var(--fb);padding:12px 0;outline:none}
+.sbox:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips .btn{padding:5px 14px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 8px}@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}.stat b{display:block;font:700 1.3rem var(--fd)}.stat span{color:var(--muted);font-size:.85rem}
+.list{display:grid;gap:12px;margin-top:8px}
+.car{display:flex;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;color:var(--fg);font:inherit;cursor:pointer}
+.car img,.car .ph{width:104px;height:78px;object-fit:cover;border-radius:12px;background:var(--tb);flex:none}
+.car h3{margin:0;font:700 1.1rem/1.35 var(--fd)}.car small{color:var(--muted)}
+.tag{display:inline-block;font:600 14px/1.4 var(--fd);padding:2px 10px;border-radius:999px;background:var(--tb);border:1px solid var(--line)}.tag.s{background:var(--gold);border-color:var(--gold);color:var(--gold-fg)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+input,textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit}.sbox input{border:0;padding:12px 0;border-radius:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+fieldset{border:2px solid var(--line);border-radius:20px;margin:0 0 14px;padding:14px;background:var(--card)}legend{font:700 1.05rem var(--fd);padding:0 8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .w{grid-column:1/-1}label{font:600 14px var(--fd);color:var(--muted);display:block;margin-bottom:3px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:0 0 14px}.photos div{position:relative}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:2px solid var(--line)}
+.photos button{position:absolute;top:6px;right:6px;background:var(--bad);color:#fff;border:0;border-radius:8px;padding:2px 10px;cursor:pointer;font:600 14px var(--fd)}
+.credit{text-align:center;font:600 13px/1.4 var(--fd);color:#FFD97A;letter-spacing:.03em;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:32px}.msg{margin-top:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+</style></head><body>
+<header class="top" id="hd"></header><div class="wrap" id="app"></div>
+<script>
+var CR='<div class="credit">Created by Nattavut</div>';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var baht=function(n){return Math.round(+n||0).toLocaleString('th-TH')};
+var db,assets,cars=[],q='',st='all',ed=null,photos=[],gone=[],files=[],ready=false,note='',confirmDel=false;
+var NUM=['year','mileage','buy_price','repair_cost','sell_price'],TXT=['brand','model','color','plate','vin','buy_date','buy_from','sell_date','sell_to','notes'];
+function profit(c){return (+c.sell_price||0)-(+c.buy_price||0)-(+c.repair_cost||0)}
+function sold(c){return (+c.sell_price||0)>0}
+function render(){ed?form():list()}
+function list(){
+  var qq=q.trim().toLowerCase(),rows=cars.filter(function(c){
+    if(st==='stock'&&sold(c))return false;if(st==='sold'&&!sold(c))return false;
+    return !qq||[c.brand,c.model,c.plate,c.vin,c.buy_from,c.sell_to,c.notes].join(' ').toLowerCase().indexOf(qq)>=0});
+  var stock=cars.filter(function(c){return !sold(c)}),sd=cars.filter(sold);
+  var tied=stock.reduce(function(a,c){return a+(+c.buy_price||0)+(+c.repair_cost||0)},0),pf=sd.reduce(function(a,c){return a+profit(c)},0);
+  $('#hd').className='top';
+  $('#hd').innerHTML='<div class="in">'+CR+'<div class="row"><div><span class="pill">ซื้อ-ขายรถ</span><h1>ทะเบียนรถของฉัน</h1><p>รถ รูป และกำไร อยู่ในที่เดียว</p></div><button class="btn gold" id="add"'+''+'>+ เพิ่มรถ</button></div></div>';
+  var h='<div class="sbar"><div class="sbox"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="q" value="'+esc(q)+'" placeholder="ค้นหา ยี่ห้อ รุ่น ทะเบียน เลขตัวถัง" autocomplete="off"></div></div>';
+  h+='<div class="chips">'+[['all','ทั้งหมด'],['stock','ยังไม่ขาย'],['sold','ขายแล้ว']].map(function(x){return '<button class="btn '+(st===x[0]?'fill':'')+'" data-st="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="stats"><div class="stat"><b>'+stock.length+'</b><span>คันที่ยังไม่ขาย</span></div><div class="stat"><b>'+sd.length+'</b><span>ขายแล้ว (คัน)</span></div><div class="stat"><b>'+baht(tied)+'</b><span>เงินจมในสต็อก (บาท)</span></div><div class="stat"><b class="'+(pf>=0?'good':'bad')+'">'+baht(pf)+'</b><span>กำไรรวม (บาท)</span></div></div>';
+  if(note)h+='<div class="msg">'+esc(note)+'</div>';
+  h+='<div class="list">'+(rows.length?rows.map(function(c){var t=c.photos&&c.photos[0];
+    return '<button class="car" data-id="'+esc(c.id)+'">'+(t?'<img loading="lazy" src="'+esc(t.url)+'" alt="">':'<div class="ph"></div>')+'<div><h3>'+esc(c.brand)+' '+esc(c.model)+' '+esc(c.year||'')+'</h3><small>ทะเบียน '+esc(c.plate||'-')+' · '+baht(c.mileage)+' กม.</small><br>'+
+    (sold(c)?'<span class="tag s">ขายแล้ว '+baht(c.sell_price)+'</span> <b class="'+(profit(c)>=0?'good':'bad')+'">กำไร '+baht(profit(c))+'</b>':'<span class="tag">ยังไม่ขาย</span> <small>ทุน '+baht((+c.buy_price||0)+(+c.repair_cost||0))+'</small>')+'</div></button>'}).join(''):'<div class="empty">'+(ready?'ยังไม่มีรถในรายการ กด "+ เพิ่มรถ" เพื่อเริ่มบันทึก':'กำลังโหลดข้อมูล…')+'</div>')+'</div>';
+  h+='<div class="msg"><small>ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น กดสำรองข้อมูลไปเก็บใน NAS เป็นระยะ</small><div class="acts"><button class="btn" id="exp">สำรองข้อมูล</button><label class="btn" for="imp">นำเข้าไฟล์สำรอง</label><input type="file" id="imp" accept=".json,application/json" hidden></div></div>';
+  $('#app').innerHTML=h;
+  $('#exp').onclick=exportAll;$('#imp').onchange=function(e){if(e.target.files[0])importAll(e.target.files[0])};
+  var a=$('#add');if(a)a.onclick=function(){open_({})};
+  var qi=$('#q');qi.oninput=function(){q=qi.value;var p=qi.selectionStart;list();var n=$('#q');n.focus();n.setSelectionRange(p,p)};
+  document.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){st=b.dataset.st;list()}});
+  document.querySelectorAll('.car').forEach(function(b){b.onclick=function(){open_(cars.find(function(c){return c.id===b.dataset.id}))}});
+}
+function open_(c){ed=c;photos=(c.photos||[]).slice();gone=[];files=[];confirmDel=false;note='';render();window.scrollTo(0,0)}
+function f(n,l,v,x){return '<div class="'+(x||'')+'"><label>'+l+'</label><input name="'+n+'" value="'+esc(v)+'"'+(n==='buy_date'||n==='sell_date'?' type="date"':'')+(NUM.indexOf(n)>=0?' inputmode="decimal"':'')+'></div>'}
+function form(){
+  var c=ed,isNew=!c.id;
+  $('#hd').className='top short';
+  $('#hd').innerHTML='<div class="in">'+CR+'<div class="row"><div><span class="pill">'+(isNew?'เพิ่มรถใหม่':'แก้ไขข้อมูลรถ')+'</span><h1>'+(isNew?'รถคันใหม่':esc(c.brand+' '+c.model))+'</h1></div><button class="btn w" id="back">กลับ</button></div></div>';
+  var h='<div style="height:16px"></div>';
+  if(photos.length)h+='<div class="photos">'+photos.map(function(p,i){return '<div><img src="'+esc(p.url)+'" alt=""><button data-rm="'+i+'">ลบ</button></div>'}).join('')+'</div>';
+  h+='<fieldset><legend>ข้อมูลรถ</legend><div class="g">'+bm(c)+f('year','ปี',c.year)+f('color','สี',c.color)+f('plate','ทะเบียน',c.plate)+f('mileage','เลขไมล์ (กม.)',c.mileage)+f('vin','เลขตัวถัง',c.vin,'w')+'</div></fieldset>';
+  h+='<fieldset><legend>ซื้อเข้า</legend><div class="g">'+f('buy_date','วันที่ซื้อ',c.buy_date)+f('buy_price','ราคาซื้อ (บาท)',c.buy_price)+f('buy_from','ซื้อจาก',c.buy_from)+f('repair_cost','ค่าซ่อม/ค่าใช้จ่ายอื่น (บาท)',c.repair_cost)+'</div></fieldset>';
+  h+='<fieldset><legend>ขายออก</legend><div class="g">'+f('sell_date','วันที่ขาย',c.sell_date)+f('sell_price','ราคาขาย (บาท) ว่างไว้ถ้ายังไม่ขาย',c.sell_price)+f('sell_to','ขายให้',c.sell_to,'w')+'</div>'+(sold(c)?'<p>กำไร: <b class="'+(profit(c)>=0?'good':'bad')+'">'+baht(profit(c))+' บาท</b></p>':'')+'</fieldset>';
+  h+='<fieldset><legend>รูปและบันทึก</legend><label>เพิ่มรูป (เลือกได้หลายรูป)</label><input type="file" id="ph" accept="image/*" multiple'+''+'>'+'<label style="margin-top:10px">บันทึกเพิ่มเติม</label><textarea name="notes" rows="3">'+esc(c.notes)+'</textarea></fieldset>';
+  h+='<div class="acts"><button class="btn fill" id="save">บันทึก</button>'+(isNew?'':'<button class="btn del" id="del">'+(confirmDel?'กดอีกครั้งเพื่อยืนยันลบ':'ลบรถคันนี้')+'</button>')+'</div>'+(note?'<div class="msg">'+esc(note)+'</div>':'');
+  $('#app').innerHTML=h;
+  $('#back').onclick=function(){ed=null;note='';render()};
+  $('#ph').onchange=function(e){files=files.concat([].slice.call(e.target.files));note=files.length+' รูปรอบันทึก'};
+  document.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){keep();var p=photos.splice(+b.dataset.rm,1)[0];gone.push(p.id);form()}});
+  $('#save').onclick=save;setupBM(c);
+  var d=$('#del');if(d)d.onclick=function(){if(!confirmDel){confirmDel=true;keep();form();return}
+    tx('readwrite',function(t){return t.delete(ed.id)}).then(load).then(function(){ed=null;render()}).catch(function(){note='ลบไม่สำเร็จ';form()})};
+}
+function keep(){var d={};document.querySelectorAll('#app input[name],#app textarea[name]').forEach(function(i){d[i.name]=i.value});ed=Object.assign({},ed,d)}
+function shrink(file){return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(b){var s=Math.min(1,1600/Math.max(b.width,b.height)),cv=document.createElement('canvas');cv.width=Math.round(b.width*s);cv.height=Math.round(b.height*s);cv.getContext('2d').drawImage(b,0,0,cv.width,cv.height);return new Promise(function(r){cv.toBlob(r,'image/jpeg',.85)})})}
+var CARS={
+"Toyota":["Vios","Yaris","Yaris ATIV","Yaris Cross","Corolla Altis","Corolla Cross","Camry","C-HR","Fortuner","Hilux Revo","Hilux Vigo","Innova","Avanza","Sienta","Alphard","Vellfire","Prius","Commuter","Hiace","Land Cruiser"],
+"Honda":["City","Civic","Accord","Jazz","Brio","Brio Amaze","Mobilio","BR-V","HR-V","CR-V","WR-V","Freed","Odyssey","e:N1"],
+"Isuzu":["D-Max","MU-X","MU-7"],
+"Mitsubishi":["Mirage","Attrage","Lancer EX","Lancer Cedia","Xpander","Pajero Sport","Triton","Strada","Outlander PHEV"],
+"Nissan":["Almera","March","Note","Sylphy","Teana","Juke","Kicks e-Power","X-Trail","Navara","Terra","Tiida","Pulsar"],
+"Mazda":["Mazda2","Mazda3","Mazda6","CX-3","CX-30","CX-5","CX-8","CX-60","BT-50","MX-5"],
+"Suzuki":["Swift","Ciaz","Celerio","Ertiga","XL7","Carry","APV","Jimny","Vitara","Ignis","SX4"],
+"MG":["MG3","MG5","MG ZS","MG ZS EV","MG HS","MG4 Electric","MG Extender","Maxus 9"],
+"BYD":["Atto 3","Atto 2","Dolphin","Seal","Seal U","Sealion 7","M6"],
+"GWM":["Ora Good Cat","Ora 07","Haval H6","Haval Jolion","Tank 300","Poer"],
+"Chevrolet":["Colorado","Trailblazer","Captiva","Cruze","Sonic","Spin","Aveo","Optra"],
+"Ford":["Ranger","Ranger Raptor","Everest","Fiesta","Focus","EcoSport","Territory"],
+"Hyundai":["H-1","Staria","Creta","Tucson","Santa Fe","Ioniq 5","Elantra"],
+"Kia":["Seltos","Sportage","Sorento","Carnival","Picanto","Cerato","EV6"],
+"Mercedes-Benz":["A-Class","C-Class","E-Class","S-Class","CLA","GLA","GLC","GLE","G-Class","V-Class","EQE"],
+"BMW":["Series 1","Series 2","Series 3","Series 5","Series 7","X1","X3","X5","X7","Z4","iX3"],
+"Audi":["A3","A4","A6","Q3","Q5","Q7","TT"],
+"Volvo":["XC40","XC60","XC90","S60","S90","V40"],
+"Lexus":["ES","IS","NX","RX","UX","LS","LM"],
+"Subaru":["XV","Forester","Impreza","BRZ","WRX","Outback","Legacy"],
+"Volkswagen":["Golf","Polo","Passat","Tiguan","Caravelle"],
+"Mini":["Cooper","Countryman","Clubman"],
+"Porsche":["Cayenne","Macan","911","Panamera","Taycan"],
+"Land Rover":["Defender","Range Rover","Range Rover Sport","Discovery"],
+"Tesla":["Model 3","Model Y"],
+"Neta":["Neta V","Neta X"],
+"Chery":["Omoda 5","Jaecoo 7","Tiggo 4"],
+"Peugeot":["2008","3008","5008"]};
+function opt(v,sel){return '<option'+(sel?' selected':'')+'>'+esc(v)+'</option>'}
+function bm(c){
+  var ib=!!CARS[c.brand],bo=c.brand&&!ib;
+  return '<div><label>ยี่ห้อ</label><select id="bs"><option value="">เลือกยี่ห้อ</option>'+Object.keys(CARS).map(function(b){return opt(b,ib&&b===c.brand)}).join('')+'<option value="__o"'+(bo?' selected':'')+'>อื่นๆ (พิมพ์เอง)</option></select><input name="brand" id="bi" placeholder="พิมพ์ยี่ห้อ" value="'+esc(c.brand)+'" style="margin-top:6px'+(bo?'':';display:none')+'"></div>'+
+  '<div><label>รุ่น</label><select id="ms"></select><input name="model" id="mi" placeholder="พิมพ์รุ่น" value="'+esc(c.model)+'" style="margin-top:6px;display:none"></div>';
+}
+function setupBM(c){
+  var bs=$('#bs'),bi=$('#bi'),ms=$('#ms'),mi=$('#mi');
+  function show(el,on){el.style.display=on?'':'none'}
+  function models(pick){
+    var l=CARS[bs.value]||[];
+    ms.innerHTML='<option value="">เลือกรุ่น</option>'+l.map(function(m){return opt(m,m===pick)}).join('')+'<option value="__o"'+(pick&&l.indexOf(pick)<0?' selected':'')+'>อื่นๆ (พิมพ์เอง)</option>';
+    ms.disabled=!bs.value;
+    var other=ms.value==='__o';show(mi,other);if(!other)mi.value=ms.value;
+  }
+  bs.onchange=function(){var o=bs.value==='__o';show(bi,o);bi.value=o?'':bs.value;mi.value='';models('')};
+  ms.onchange=function(){var o=ms.value==='__o';show(mi,o);mi.value=o?'':ms.value};
+  bs.value=CARS[c.brand]?c.brand:(c.brand?'__o':'');
+  models(c.model||'');
+}
+var idb;
+function openDB(){return new Promise(function(res,rej){var r=indexedDB.open('cars-app',1);r.onupgradeneeded=function(){r.result.createObjectStore('cars',{keyPath:'id'})};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function tx(mode,fn){return new Promise(function(res,rej){var t=idb.transaction('cars',mode),out=fn(t.objectStore('cars'));t.oncomplete=function(){res(out&&out.result)};t.onerror=t.onabort=function(){rej(t.error)}})}
+function load(){return tx('readonly',function(t){return t.getAll()}).then(function(rows){rows.forEach(function(c){(c.photos||[]).forEach(function(p){p.url=URL.createObjectURL(p.blob)})});cars=rows.sort(function(a,b){return (b.created||0)-(a.created||0)});ready=true})}
+function put(c){var cc=Object.assign({},c);cc.photos=(c.photos||[]).map(function(p){return{id:p.id,blob:p.blob}});return tx('readwrite',function(t){return t.put(cc)})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+async function save(){
+  keep();var d={photos:photos.slice()};
+  TXT.forEach(function(k){d[k]=String(ed[k]||'').trim()});
+  NUM.forEach(function(k){d[k]=parseFloat(String(ed[k]||'').replace(/,/g,''))||0});
+  if(!d.brand){note='กรอกยี่ห้อก่อน';return form()}
+  $('#save').disabled=true;
+  try{
+    for(var i=0;i<files.length;i++){var m=$('.msg');if(m)m.textContent='กำลังเตรียมรูป '+(i+1)+'/'+files.length;var b=await shrink(files[i]);d.photos.push({id:uid(),blob:b,url:URL.createObjectURL(b)})}
+    d.id=ed.id||uid();d.created=ed.created||Date.now();
+    await put(d);await load();ed=null;note='';render();
+  }catch(e){note='บันทึกไม่สำเร็จ: '+((e&&(e.message||e.name))||'ลองใหม่อีกครั้ง');form()}
+}
+function b2d(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result)};f.readAsDataURL(b)})}
+async function exportAll(){
+  note='กำลังเตรียมไฟล์สำรอง…';list();var out=[];
+  for(var c of cars){var cc=Object.assign({},c);cc.photos=[];for(var p of c.photos||[])cc.photos.push({id:p.id,data:await b2d(p.blob)});out.push(cc)}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));
+  a.download='cars-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
+  note='ดาวน์โหลดไฟล์สำรองแล้ว นำไปเก็บใน NAS ได้เลย';list();
+}
+async function importAll(file){
+  try{var rows=JSON.parse(await file.text());
+    for(var c of rows){c.photos=await Promise.all((c.photos||[]).map(async function(p){return{id:p.id,blob:await (await fetch(p.data)).blob()}}));await put(c)}
+    await load();note='นำเข้าแล้ว '+rows.length+' คัน'}catch(e){note='ไฟล์สำรองไม่ถูกต้อง'}
+  list();
+}
+render();
+openDB().then(function(d){idb=d;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();return load()}).then(function(){render()}).catch(function(){ready=true;note='เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ (ลองปิดโหมดส่วนตัว)';render()});
+</script></body></html>
